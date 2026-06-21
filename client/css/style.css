@@ -1,0 +1,108 @@
+:root {
+  --bs-body-bg: #1f2937; /* charcoal */
+  --bs-body-color: #f3f4f6;
+  --cams-primary: #10B981; /* sage green */
+  --cams-primary-hover: #059669;
+  --cams-success: #34d399;
+  --cams-warning: #fbbf24;
+  --cams-danger: #ef4444;
+  --cams-card-bg: rgba(31, 41, 55, 0.7);
+  --cams-card-border: rgba(75, 85, 99, 0.5);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-image: linear-gradient(to right bottom, rgba(31, 41, 55, 0.85), rgba(17, 24, 39, 0.95)), url('file:///C:/Users/keert/.gemini/antigravity/brain/a4d775f9-0651-43d1-a870-203426c26028/calm_theme_bg_1781902166404.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.cams-navbar {
+  background-color: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cams-card-border);
+}
+
+.cams-nav-link {
+  color: #9ca3af;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cams-nav-link:hover, .cams-nav-link.active {
+  color: var(--cams-primary);
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: 6px;
+}
+
+.cams-card {
+  background-color: var(--cams-card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--cams-card-border);
+  border-radius: 0.75rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cams-card-hoverable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.cams-table thead th {
+  background-color: rgba(17, 24, 39, 0.6);
+  border-bottom: 1px solid var(--cams-card-border);
+  color: #9ca3af;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cams-table tbody td {
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+  color: #e5e7eb;
+  vertical-align: middle;
+}
+
+.cams-input {
+  background-color: rgba(17, 24, 39, 0.6);
+  border: 1px solid var(--cams-card-border);
+  color: #f3f4f6;
+}
+.cams-input:focus {
+  background-color: rgba(17, 24, 39, 0.8);
+  border-color: var(--cams-primary);
+  box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.25);
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: var(--cams-primary);
+  border-color: var(--cams-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--cams-primary-hover);
+  border-color: var(--cams-primary-hover);
+}
+.btn-outline-primary {
+  color: var(--cams-primary);
+  border-color: var(--cams-primary);
+}
+.btn-outline-primary:hover {
+  background-color: var(--cams-primary);
+  color: #fff;
+}
+.text-primary { color: var(--cams-primary) !important; }
+
+/* Status Badges */
+.badge-status-pending { background-color: rgba(245, 158, 11, 0.15); color: var(--cams-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-status-approved { background-color: rgba(16, 185, 129, 0.15); color: var(--cams-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-status-rejected { background-color: rgba(239, 68, 68, 0.15); color: var(--cams-danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }

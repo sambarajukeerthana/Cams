@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMS - Audit Logs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container-fluid max-w-7xl px-4 py-5 mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div>
+        <h2 class="text-white fw-bold m-0"><i class="bi bi-journal-code text-primary me-2"></i>System Audit Logs</h2>
+        <p class="text-secondary small mt-1">Immutable ledger of all system actions.</p>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        <div class="input-group">
+          <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+          <input type="text" id="auditSearch" class="form-control bg-dark text-white border-secondary" placeholder="Search Req ID, User, Type...">
+        </div>
+        <button class="btn btn-outline-secondary text-nowrap"><i class="bi bi-download me-2"></i>Export Logs</button>
+      </div>
+    </div>
+
+    <div class="cams-card d-flex flex-column" style="min-height: 400px;">
+      <div class="table-responsive flex-grow-1">
+        <table class="table cams-table table-borderless table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Req ID</th>
+              <th>Timestamp</th>
+              <th>User</th>
+              <th>Action</th>
+              <th>EMP ID</th>
+              <th>Type</th>
+              <th>App/System</th>
+              <th>Risk Level</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody">
+            <tr><td colspan="4" class="text-center py-5 text-secondary">Loading logs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const logs = await fetchApi('/audit');
+        const tbody = document.getElementById('logsTableBody');
+        tbody.innerHTML = '';
+        if(logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="text-center py-5 text-secondary">No audit logs found.</td></tr>';
+          return;
+        }
+
+        logs.forEach(log => {
+          const reqId = log.request_id ? 'REQ-' + log.request_id : '-';
+          const type = log.request_type ? log.request_type.toUpperCase() : '-';
+          const empId = log.emp_id || '-';
+          const app = log.app_system || '-';
+          const riskBadge = getRiskBadgeHtml(log.risk_level);
+
+          tbody.innerHTML += 
+            '<tr>' +
+              '<td class="text-info small fw-bold">' + reqId + '</td>' +
+              '<td class="text-secondary small fw-medium">' + new Date(log.timestamp).toLocaleString() + '</td>' +
+              '<td class="text-white fw-medium">' + log.user_name + '</td>' +
+              '<td><span class="badge bg-secondary bg-opacity-25 text-white">' + log.action + '</span></td>' +
+              '<td><span class="badge bg-dark border border-secondary text-white">' + empId + '</span></td>' +
+              '<td class="small text-muted">' + type + '</td>' +
+              '<td class="small text-white">' + app + '</td>' +
+              '<td>' + riskBadge + '</td>' +
+              '<td class="small text-muted">' + log.details + '</td>' +
+            '</tr>';
+        });
+
+        // Search Filter Logic
+        document.getElementById('auditSearch').addEventListener('keyup', function(e) {
+          const term = e.target.value.toLowerCase();
+          const rows = document.querySelectorAll('#logsTableBody tr');
+          
+          rows.forEach(row => {
+            if (row.cells.length === 1) return; // skip 'no logs' row if it exists
+            const textContent = row.textContent.toLowerCase();
+            row.style.display = textContent.includes(term) ? '' : 'none';
+          });
+        });
+
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

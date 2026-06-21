@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMS - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container-fluid max-w-7xl px-4 py-5 mt-3">
+    <div class="text-center mb-5">
+      <h1 class="text-white fw-bold mb-3">Centralized Access Monitoring System (CAMS)</h1>
+      <p class="text-secondary">Select a request type below to initiate an access exception workflow.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Access Exception -->
+      <div class="col-md-4">
+        <div class="cams-card cams-card-hoverable p-4 h-100 d-flex flex-column">
+          <i class="bi bi-shield-lock text-primary fs-1 mb-3"></i>
+          <h5 class="text-white fw-bold mb-3">Access Exception</h5>
+          <ul class="text-secondary small mb-4 flex-grow-1 ps-3">
+            <li>Request temporary access</li>
+            <li>Policy waiver</li>
+            <li>Privileged access</li>
+          </ul>
+          <a href="access-exception.html" class="btn btn-outline-primary w-100">Create Request</a>
+        </div>
+      </div>
+
+      <!-- Firewall Exception -->
+      <div class="col-md-4">
+        <div class="cams-card cams-card-hoverable p-4 h-100 d-flex flex-column">
+          <i class="bi bi-fire text-warning fs-1 mb-3"></i>
+          <h5 class="text-white fw-bold mb-3">Firewall Exception</h5>
+          <ul class="text-secondary small mb-4 flex-grow-1 ps-3">
+            <li>Firewall rule change</li>
+            <li>Port opening request</li>
+            <li>Network access request</li>
+          </ul>
+          <a href="firewall-request.html" class="btn btn-outline-warning w-100 text-warning border-warning">Create Firewall Request</a>
+        </div>
+      </div>
+
+      <!-- New Hire Access -->
+      <div class="col-md-4">
+        <div class="cams-card cams-card-hoverable p-4 h-100 d-flex flex-column">
+          <i class="bi bi-person-plus text-success fs-1 mb-3"></i>
+          <h5 class="text-white fw-bold mb-3">New Hire Access</h5>
+          <ul class="text-secondary small mb-4 flex-grow-1 ps-3">
+            <li>Application access</li>
+            <li>Email access</li>
+            <li>VPN access</li>
+            <li>System onboarding</li>
+          </ul>
+          <a href="newhire-request.html" class="btn btn-outline-success w-100 text-success border-success">Create New Hire Request</a>
+        </div>
+      </div>
+
+      <!-- Vendor Access -->
+      <div class="col-md-4">
+        <div class="cams-card cams-card-hoverable p-4 h-100 d-flex flex-column">
+          <i class="bi bi-building text-info fs-1 mb-3"></i>
+          <h5 class="text-white fw-bold mb-3">Vendor Access</h5>
+          <ul class="text-secondary small mb-4 flex-grow-1 ps-3">
+            <li>Third-party access</li>
+            <li>Temporary contractor access</li>
+          </ul>
+          <a href="vendor-request.html" class="btn btn-outline-info w-100 text-info border-info">Create Vendor Request</a>
+        </div>
+      </div>
+
+      <!-- Emergency Access -->
+      <div class="col-md-4">
+        <div class="cams-card cams-card-hoverable p-4 h-100 d-flex flex-column border-danger border-opacity-50" style="background-color: rgba(239, 68, 68, 0.05);">
+          <i class="bi bi-exclamation-triangle text-danger fs-1 mb-3"></i>
+          <h5 class="text-white fw-bold mb-3">Emergency Access</h5>
+          <ul class="text-secondary small mb-4 flex-grow-1 ps-3">
+            <li>Production outage</li>
+            <li>Emergency admin access</li>
+          </ul>
+          <a href="emergency-request.html" class="btn btn-danger w-100">Create Emergency Request</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

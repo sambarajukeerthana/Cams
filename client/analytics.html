@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMS - Analytics Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container-fluid max-w-7xl px-4 py-5 mt-3">
+    
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <h2 class="text-white fw-bold m-0"><i class="bi bi-bar-chart text-primary me-2"></i>Global Analytics</h2>
+        <p class="text-secondary small mt-1">Deep dive into access patterns and actionable insights.</p>
+      </div>
+      <div class="d-flex gap-3 flex-wrap">
+        <div>
+          <label class="text-secondary small mb-1">Department</label>
+          <select id="filterDepartment" class="form-select form-select-sm bg-dark text-white border-secondary">
+            <option value="All">All Departments</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-secondary small mb-1">Status Filter</label>
+          <select id="filterStatus" class="form-select form-select-sm bg-dark text-white border-secondary">
+            <option value="All">All Statuses</option>
+            <option value="Pending Approval">Pending Approval</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-secondary small mb-1">Risk Filter</label>
+          <select id="filterRisk" class="form-select form-select-sm bg-dark text-white border-secondary">
+            <option value="All">All Risks</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <ul class="nav nav-tabs border-secondary mb-4" id="analyticsTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active text-white" data-bs-toggle="tab" data-bs-target="#tab-overview" type="button">Overview</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link text-white" data-bs-toggle="tab" data-bs-target="#tab-expirations" type="button">Expirations Dashboard</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link text-white" data-bs-toggle="tab" data-bs-target="#tab-department" type="button">Detailed Breakdown</button>
+      </li>
+    </ul>
+
+    <!-- Tabs Content -->
+    <div class="tab-content">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-pane fade show active" id="tab-overview" role="tabpanel">
+        <!-- Stats -->
+        <div class="row g-3 mb-4">
+          <div class="col">
+            <a href="approval-dashboard.html" class="text-decoration-none">
+              <div class="cams-card p-3 cams-card-hoverable"><span class="text-secondary small">Total Requests</span><div class="fs-3 fw-bold text-white" id="statTotal">0</div></div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="approval-dashboard.html" class="text-decoration-none">
+              <div class="cams-card p-3 cams-card-hoverable"><span class="text-secondary small">Approved</span><div class="fs-3 fw-bold text-success" id="statApproved">0</div></div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="approval-dashboard.html" class="text-decoration-none">
+              <div class="cams-card p-3 cams-card-hoverable"><span class="text-secondary small">Rejected</span><div class="fs-3 fw-bold text-danger" id="statRejected">0</div></div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="approval-dashboard.html" class="text-decoration-none">
+              <div class="cams-card p-3 cams-card-hoverable"><span class="text-secondary small">Pending</span><div class="fs-3 fw-bold text-warning" id="statPending">0</div></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Charts Placeholder -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="cams-card p-4">
+              <h6 class="text-white mb-3">Requests by Type</h6>
+              <div style="position: relative; height: 250px;">
+                <canvas id="typeChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cams-card p-4">
+              <h6 class="text-white mb-3">Global Risk Factors</h6>
+              <div style="position: relative; height: 250px;">
+                <canvas id="riskChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EXPIRATIONS -->
+      <div class="tab-pane fade" id="tab-expirations" role="tabpanel">
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="cams-card p-3 border-danger border-opacity-50" style="background-color: rgba(239, 68, 68, 0.05);">
+              <span class="text-danger small fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i> Already Expired</span>
+              <div class="fs-3 fw-bold text-danger" id="statExpired">0</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cams-card p-3 border-warning border-opacity-50" style="background-color: rgba(245, 158, 11, 0.05);">
+              <span class="text-warning small fw-bold"><i class="bi bi-clock-history me-1"></i> Expiring in 7 Days</span>
+              <div class="fs-3 fw-bold text-warning" id="statExpiringSoon">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="cams-card p-4">
+              <h6 class="text-white mb-3">Expiration Status</h6>
+              <div style="position: relative; height: 250px;">
+                <canvas id="expirationDoughnutChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cams-card p-4">
+              <h6 class="text-white mb-3">Expirations by Department</h6>
+              <div style="position: relative; height: 250px;">
+                <canvas id="expirationDeptBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DEPARTMENT ANALYSIS -->
+      <div class="tab-pane fade" id="tab-department" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-12">
+            <div class="cams-card p-4">
+              <h6 class="text-white mb-3">Requests by Department</h6>
+              <div style="position: relative; height: 350px;">
+                <canvas id="deptChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    let globalData = [];
+    let charts = {};
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        globalData = await getAllRequests();
+        
+        // Populate Department Filter
+        const depts = new Set(globalData.map(r => r.department || 'Unknown'));
+        const deptSelect = document.getElementById('filterDepartment');
+        depts.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          deptSelect.appendChild(opt);
+        });
+
+        // Listeners for filters
+        document.getElementById('filterDepartment').addEventListener('change', renderDashboard);
+        document.getElementById('filterStatus').addEventListener('change', renderDashboard);
+        document.getElementById('filterRisk').addEventListener('change', renderDashboard);
+        
+        Chart.defaults.color = '#9ca3af';
+        Chart.defaults.borderColor = 'rgba(75, 85, 99, 0.5)';
+        
+        renderDashboard();
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    function getFilteredData() {
+      const deptF = document.getElementById('filterDepartment').value;
+      const statusF = document.getElementById('filterStatus').value;
+      const riskF = document.getElementById('filterRisk').value;
+      
+      return globalData.filter(r => {
+        let dMatch = deptF === 'All' || (r.department || 'Unknown') === deptF;
+        let sMatch = statusF === 'All' || r.status === statusF;
+        let rMatch = riskF === 'All' || (r.risk_level || 'Low') === riskF;
+        return dMatch && sMatch && rMatch;
+      });
+    }
+
+    function renderDashboard() {
+      const data = getFilteredData();
+      
+      // Update Stat Cards
+      const approved = data.filter(r => r.status === 'Approved').length;
+      const rejected = data.filter(r => r.status === 'Rejected').length;
+      const pending = data.filter(r => r.status === 'Pending Approval').length;
+
+      document.getElementById('statTotal').textContent = data.length;
+      document.getElementById('statApproved').textContent = approved;
+      document.getElementById('statRejected').textContent = rejected;
+      document.getElementById('statPending').textContent = pending;
+
+      // Type Chart
+      const typeCounts = { access: 0, firewall: 0, newhire: 0, vendor: 0, emergency: 0 };
+      data.forEach(r => { if(typeCounts[r.type] !== undefined) typeCounts[r.type]++; });
+
+      if(charts.type) charts.type.destroy();
+      charts.type = new Chart(document.getElementById('typeChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Access', 'Firewall', 'New Hire', 'Vendor', 'Emergency'],
+          datasets: [{
+            label: 'Requests',
+            data: [typeCounts.access, typeCounts.firewall, typeCounts.newhire, typeCounts.vendor, typeCounts.emergency],
+            backgroundColor: ['#10B981', '#fbbf24', '#34d399', '#0ea5e9', '#ef4444'],
+            borderRadius: 4
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      // Global Risk Factors Chart
+      const riskCounts = { Low: 0, Medium: 0, High: 0, Critical: 0 };
+      data.forEach(r => { 
+        const lvl = r.risk_level || 'Low';
+        if(riskCounts[lvl] !== undefined) riskCounts[lvl]++; 
+      });
+
+      if(charts.risk) charts.risk.destroy();
+      charts.risk = new Chart(document.getElementById('riskChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Low', 'Medium', 'High', 'Critical'],
+          datasets: [{
+            data: [riskCounts.Low, riskCounts.Medium, riskCounts.High, riskCounts.Critical],
+            backgroundColor: ['#0ea5e9', '#fbbf24', '#fd7e14', '#ef4444'],
+            borderWidth: 0
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'right' } } }
+      });
+
+      renderDepartmentCharts(data);
+      renderExpirations(data);
+    }
+
+    function renderDepartmentCharts(data) {
+      const deptCounts = {};
+      data.forEach(r => {
+        const dept = r.department || 'Unknown';
+        deptCounts[dept] = (deptCounts[dept] || 0) + 1;
+      });
+
+      const depts = Object.keys(deptCounts);
+
+      // Requests by Department
+      if(charts.dept) charts.dept.destroy();
+      charts.dept = new Chart(document.getElementById('deptChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: depts,
+          datasets: [{
+            label: 'Requests',
+            data: depts.map(d => deptCounts[d]),
+            backgroundColor: '#6366f1',
+            borderRadius: 4
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } } }
+      });
+    }
+
+    function renderExpirations(data) {
+      const today = new Date();
+      const in7Days = new Date();
+      in7Days.setDate(today.getDate() + 7);
+
+      let expired = [];
+      let expiringSoon = [];
+
+      data.forEach(r => {
+        const rawDateStr = r.expiry_date || r.access_duration; 
+        if (!rawDateStr || rawDateStr.includes('Hour') || rawDateStr.includes('Revoked')) return;
+        
+        const expDate = new Date(rawDateStr);
+        if (isNaN(expDate)) return;
+
+        if (expDate < today) {
+          expired.push(r);
+        } else if (expDate <= in7Days) {
+          expiringSoon.push(r);
+        }
+      });
+
+      document.getElementById('statExpired').textContent = expired.length;
+      document.getElementById('statExpiringSoon').textContent = expiringSoon.length;
+
+      // Expiration Doughnut
+      if(charts.expDoughnut) charts.expDoughnut.destroy();
+      charts.expDoughnut = new Chart(document.getElementById('expirationDoughnutChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Already Expired', 'Expiring < 7 Days'],
+          datasets: [{
+            data: [expired.length, expiringSoon.length],
+            backgroundColor: ['#ef4444', '#f59e0b'],
+            borderWidth: 0
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+      });
+
+      // Expirations by Dept Bar
+      const expByDept = {};
+      [...expired, ...expiringSoon].forEach(r => {
+        const d = r.department || 'Unknown';
+        expByDept[d] = (expByDept[d] || 0) + 1;
+      });
+      const expDepts = Object.keys(expByDept);
+
+      if(charts.expDept) charts.expDept.destroy();
+      charts.expDept = new Chart(document.getElementById('expirationDeptBarChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: expDepts,
+          datasets: [{
+            label: 'Expirations',
+            data: expDepts.map(d => expByDept[d]),
+            backgroundColor: '#f43f5e',
+            borderRadius: 4
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+    }
+  </script>
+</body>
+</html>
